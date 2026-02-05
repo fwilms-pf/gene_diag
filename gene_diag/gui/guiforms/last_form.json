@@ -1,0 +1,657 @@
+{
+  "data_path": "/home/fwilms/.starfinder/Leonardo_mount/ST2_baseline/iteration_12/ion_scale/08",
+  "out_path": "/home/fwilms/.starfinder/Leonardo_mount/ST2_baseline/iteration_12/ion_scale/08",
+  "runs": "dat",
+  "start_t": "600",
+  "end_t": "811.291",
+  "time_avg": true,
+  "only_last": false,
+  "sortmeth": "0",
+  "sparsefac": "3",
+  "lref_index": 0,
+  "out_format": [
+    true,
+    false,
+    false,
+    true
+  ],
+  "tabs": {
+    "current_tab": "mom lin",
+    "tabs": {
+      "mom lin": [
+        {
+          "name": "ball",
+          "selected": false,
+          "ext_vars": {
+            "vars": "0",
+            "range": "0",
+            "kyind": "0",
+            "n_pod": "0",
+            "norm": "1",
+            "var_ratios": "1"
+          }
+        },
+        {
+          "name": "cont",
+          "selected": false,
+          "ext_vars": {
+            "vars": "0",
+            "zind": "0",
+            "kx2x": "1",
+            "ky2y": "1"
+          }
+        },
+        {
+          "name": "fluxspectra",
+          "selected": true,
+          "ext_vars": {
+            "pages": "0",
+            "norm_projection": "0",
+            "k_mult": "0",
+            "momentum": "0"
+          }
+        },
+        {
+          "name": "fluxzprofile",
+          "selected": false,
+          "ext_vars": {
+            "momentum": "1"
+          }
+        },
+        {
+          "name": "frequency",
+          "selected": false,
+          "ext_vars": {
+            "kxind": "0",
+            "kyind": "0",
+            "zind": "0",
+            "Gaussian": "0",
+            "fftmode": "1",
+            "weight": "1"
+          }
+        },
+        {
+          "name": "gamdiag",
+          "selected": false,
+          "ext_vars": {
+            "var": "0",
+            "kxind": "0",
+            "zind": "0",
+            "norm": "1"
+          }
+        },
+        {
+          "name": "itmhdf5",
+          "selected": false,
+          "ext_vars": {}
+        },
+        {
+          "name": "phases",
+          "selected": false,
+          "ext_vars": {
+            "vars": "0",
+            "xind": "0",
+            "zind": "0",
+            "log": "1",
+            "weight": "1"
+          }
+        },
+        {
+          "name": "probdist",
+          "selected": false,
+          "ext_vars": {
+            "var1": "0",
+            "var2": "0",
+            "range1": "0",
+            "range2": "0"
+          }
+        },
+        {
+          "name": "slice",
+          "selected": false,
+          "ext_vars": {
+            "var": "0",
+            "xind": "0",
+            "yind": "0",
+            "zind": "0",
+            "kx2x": "1",
+            "ky2y": "1"
+          }
+        },
+        {
+          "name": "spectra",
+          "selected": false,
+          "ext_vars": {
+            "vars": "0",
+            "kxind": "0",
+            "kyind": "0",
+            "zind": "0",
+            "fit": "0"
+          }
+        },
+        {
+          "name": "timetrace",
+          "selected": false,
+          "ext_vars": {
+            "var": "0",
+            "kxind": "0",
+            "kyind": "0",
+            "zind": "0",
+            "wsmooth": "0"
+          }
+        },
+        {
+          "name": "torus",
+          "selected": false,
+          "ext_vars": {
+            "mode": "0",
+            "var": "0",
+            "phi_cut": "0",
+            "res": "0",
+            "ps2png": "1"
+          }
+        },
+        {
+          "name": "zprofile",
+          "selected": false,
+          "ext_vars": {
+            "vars": "0",
+            "kxind": "0",
+            "kyind": "0",
+            "log": "1",
+            "calc_av": "1"
+          }
+        }
+      ],
+      "mom nl": [
+        {
+          "name": "ball",
+          "selected": false,
+          "ext_vars": {
+            "vars": "0",
+            "range": "0",
+            "kyind": "0",
+            "n_pod": "0",
+            "norm": "1",
+            "var_ratios": "1"
+          }
+        },
+        {
+          "name": "bperp",
+          "selected": false,
+          "ext_vars": {
+            "normalize": "0",
+            "gamma_kx": "0",
+            "gamma_ky": "0",
+            "add_Exy": "1",
+            "add_Bpar": "1"
+          }
+        },
+        {
+          "name": "cont",
+          "selected": false,
+          "ext_vars": {
+            "vars": "0",
+            "zind": "0",
+            "kx2x": "1",
+            "ky2y": "1"
+          }
+        },
+        {
+          "name": "corr",
+          "selected": false,
+          "ext_vars": {
+            "var1": "0",
+            "var2": "0",
+            "zind": "0",
+            "tcorr": "0",
+            "delzonal": "0"
+          }
+        },
+        {
+          "name": "epar",
+          "selected": false,
+          "ext_vars": {
+            "n_levels": "0",
+            "sparse_plot": "1",
+            "show_heating": "1"
+          }
+        },
+        {
+          "name": "fluxspectra",
+          "selected": false,
+          "ext_vars": {
+            "pages": "0",
+            "norm_projection": "1",
+            "k_mult": "1",
+            "momentum": "1"
+          }
+        },
+        {
+          "name": "fluxzprofile",
+          "selected": false,
+          "ext_vars": {
+            "momentum": "1"
+          }
+        },
+        {
+          "name": "gamdiag",
+          "selected": false,
+          "ext_vars": {
+            "var": "0",
+            "kxind": "0",
+            "zind": "0",
+            "norm": "1"
+          }
+        },
+        {
+          "name": "itmhdf5",
+          "selected": false,
+          "ext_vars": {}
+        },
+        {
+          "name": "magfline",
+          "selected": false,
+          "ext_vars": {
+            "n_lin": "[1,1]",
+            "n_pol": "100",
+            "kyarr": "-1",
+            "plot_mode": "1",
+            "res": "0"
+          }
+        },
+        {
+          "name": "phases",
+          "selected": false,
+          "ext_vars": {
+            "vars": "0",
+            "xind": "0",
+            "zind": "0",
+            "log": "1",
+            "weight": "1"
+          }
+        },
+        {
+          "name": "probdist",
+          "selected": false,
+          "ext_vars": {
+            "var1": "0",
+            "var2": "0",
+            "range1": "0",
+            "range2": "0"
+          }
+        },
+        {
+          "name": "rzfilter_signal",
+          "selected": false,
+          "ext_vars": {
+            "var": "0",
+            "rpos": "0",
+            "zpos": "0",
+            "res": "0",
+            "tintrp": "5"
+          }
+        },
+        {
+          "name": "slice",
+          "selected": false,
+          "ext_vars": {
+            "var": "0",
+            "xind": "0",
+            "yind": "0",
+            "zind": "0",
+            "kx2x": "1",
+            "ky2y": "1"
+          }
+        },
+        {
+          "name": "spectra",
+          "selected": false,
+          "ext_vars": {
+            "vars": "0",
+            "kxind": "0",
+            "kyind": "0",
+            "zind": "0",
+            "fit": "0"
+          }
+        },
+        {
+          "name": "timetrace",
+          "selected": false,
+          "ext_vars": {
+            "var": "0",
+            "kxind": "0",
+            "kyind": "0",
+            "zind": "0",
+            "wsmooth": "0"
+          }
+        },
+        {
+          "name": "torus",
+          "selected": false,
+          "ext_vars": {
+            "mode": "0",
+            "var": "0",
+            "phi_cut": "0",
+            "res": "0",
+            "ps2png": "1"
+          }
+        },
+        {
+          "name": "zonal",
+          "selected": false,
+          "ext_vars": {
+            "var": "0",
+            "kxind": "0",
+            "zind": "0",
+            "fft_range": "0",
+            "corrtime": "0"
+          }
+        },
+        {
+          "name": "zprofile",
+          "selected": false,
+          "ext_vars": {
+            "vars": "0",
+            "kxind": "0",
+            "kyind": "0",
+            "log": "1",
+            "calc_av": "1"
+          }
+        }
+      ],
+      "nrg": [
+        {
+          "name": "nrgphas",
+          "selected": false,
+          "ext_vars": {
+            "vars": "0",
+            "cont": "1"
+          }
+        },
+        {
+          "name": "nrgsummary",
+          "selected": true,
+          "ext_vars": {
+            "t_corr": "0",
+            "show_SI": "1",
+            "show_sdev": "1"
+          }
+        },
+        {
+          "name": "nrgtstep",
+          "selected": false,
+          "ext_vars": {
+            "var": "0",
+            "dt_max": "1",
+            "log": "1"
+          }
+        }
+      ],
+      "scan": [
+        {
+          "name": "fluxratios",
+          "selected": false,
+          "ext_vars": {
+            "nrgind": "0",
+            "mode": "0"
+          }
+        },
+        {
+          "name": "growthrates",
+          "selected": false,
+          "ext_vars": {
+            "eigenvalues": "*"
+          }
+        },
+        {
+          "name": "nrgscan",
+          "selected": false,
+          "ext_vars": {
+            "column": "4",
+            "norm_column": "0",
+            "eigenvalues": "*"
+          }
+        },
+        {
+          "name": "showscan",
+          "selected": false,
+          "ext_vars": {
+            "vars": "0",
+            "mode": "0"
+          }
+        },
+        {
+          "name": "transmodscan",
+          "selected": false,
+          "ext_vars": {
+            "nrgind": "0",
+            "qlkernel": "0"
+          }
+        }
+      ],
+      "energy": [
+        {
+          "name": "energycont",
+          "selected": false,
+          "ext_vars": {
+            "vars": "0",
+            "zind": "0",
+            "kx2x": "1",
+            "ky2y": "1"
+          }
+        },
+        {
+          "name": "energyrms",
+          "selected": false,
+          "ext_vars": {
+            "vars": "0"
+          }
+        },
+        {
+          "name": "energyslice",
+          "selected": false,
+          "ext_vars": {
+            "var": "0",
+            "xind": "-1",
+            "yind": "-1",
+            "zind": "0",
+            "kx2x": "1",
+            "ky2y": "1"
+          }
+        },
+        {
+          "name": "energyspect",
+          "selected": false,
+          "ext_vars": {
+            "vars": "0",
+            "kx_range": "0",
+            "ky_range": "0",
+            "kperp_range": "0",
+            "add_transf": "1"
+          }
+        },
+        {
+          "name": "etermssummary",
+          "selected": false,
+          "ext_vars": {
+            "vars": "0"
+          }
+        }
+      ],
+      "vsp": [
+        {
+          "name": "vsp1",
+          "selected": false,
+          "ext_vars": {
+            "vars": "0",
+            "dir": "0"
+          }
+        },
+        {
+          "name": "vspfpdiff",
+          "selected": false,
+          "ext_vars": {
+            "vars": "0"
+          }
+        },
+        {
+          "name": "vspnonmaxw",
+          "selected": false,
+          "ext_vars": {
+            "vars": "0"
+          }
+        },
+        {
+          "name": "vspresolve",
+          "selected": false,
+          "ext_vars": {
+            "vars": "0"
+          }
+        },
+        {
+          "name": "vspslice",
+          "selected": false,
+          "ext_vars": {
+            "vars": "0",
+            "vpar_ind": "0",
+            "mu_ind": "0"
+          }
+        }
+      ],
+      "nlt": [
+        {
+          "name": "nlt_timetrace",
+          "selected": false,
+          "ext_vars": {
+            "vars": "0"
+          }
+        },
+        {
+          "name": "nltcont",
+          "selected": false,
+          "ext_vars": {
+            "vars": "0"
+          }
+        },
+        {
+          "name": "nltspect",
+          "selected": false,
+          "ext_vars": {
+            "vars": "0"
+          }
+        },
+        {
+          "name": "nltterms",
+          "selected": false,
+          "ext_vars": {
+            "vars": "0"
+          }
+        }
+      ],
+      "chpt": [
+        {
+          "name": "checkpoint",
+          "selected": false,
+          "ext_vars": {
+            "vars": "0"
+          }
+        }
+      ],
+      "extended": [
+        {
+          "name": "svd_quasilinear",
+          "selected": false,
+          "ext_vars": {
+            "mnums": "10"
+          }
+        },
+        {
+          "name": "svd_time",
+          "selected": false,
+          "ext_vars": {
+            "mnums": "10"
+          }
+        }
+      ],
+      "srcmom": [
+        {
+          "name": "srcmom1",
+          "selected": false,
+          "ext_vars": {
+            "vars": "0"
+          }
+        }
+      ],
+      "mom global": [
+        {
+          "name": "betaprofile",
+          "selected": false,
+          "ext_vars": {
+            "xind": "0"
+          }
+        },
+        {
+          "name": "derivprof2D",
+          "selected": false,
+          "ext_vars": {
+            "var": "0",
+            "xind": "0"
+          }
+        },
+        {
+          "name": "fluxgrad",
+          "selected": false,
+          "ext_vars": {
+            "xrange": "0",
+            "norm_projection": "1"
+          }
+        },
+        {
+          "name": "fluxprof",
+          "selected": false,
+          "ext_vars": {
+            "xind": "0",
+            "norm_projection": "1"
+          }
+        },
+        {
+          "name": "fluxprof2D",
+          "selected": false,
+          "ext_vars": {
+            "xind": "0",
+            "momentum": "1",
+            "with_area": "1"
+          }
+        },
+        {
+          "name": "profile",
+          "selected": false,
+          "ext_vars": {
+            "xind": "0"
+          }
+        },
+        {
+          "name": "spectra_y",
+          "selected": false,
+          "ext_vars": {
+            "vars": "0",
+            "kxind": "0",
+            "kyind": "0",
+            "minmax": "0",
+            "fit": "0"
+          }
+        }
+      ],
+      "triplet": [
+        {
+          "name": "tripletsummary",
+          "selected": false,
+          "ext_vars": {
+            "vars": "0"
+          }
+        }
+      ]
+    }
+  }
+}
