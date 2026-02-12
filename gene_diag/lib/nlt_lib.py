@@ -669,6 +669,10 @@ def nlt_loop(
     jump_step = 0
 
     for run in range(series.n_runs):
+        if state.abort_requested.is_set():
+            print("loop aborted by user")
+            break
+
         run_labels = series.run_labels.split(",") if series.run_labels else []
         run_label = run_labels[run] if run < len(run_labels) else str(run)
 
@@ -731,6 +735,10 @@ def nlt_loop(
 
         # --- start nlt loop ---
         while not end_loop:
+            if state.abort_requested.is_set():
+                print("loop aborted by user")
+                break
+
             if sparse_count % state.sparsefac == 0:
                 nlt_time = read_nlt_step(state, reader, run)
             else:

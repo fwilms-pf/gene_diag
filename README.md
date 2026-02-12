@@ -66,6 +66,11 @@ gene_diag/
     output/         # Output writers (ASCII, HDF5, figures)
 ```
 
+## Aborting Running Diagnostics
+
+- **GUI**: Click the **Abort** button (the Start button toggles to Abort while diagnostics are running). The current time step finishes, then the loop exits cleanly.
+- **CLI**: Press **Ctrl+C**. The diagnostic loop will finish the current step and exit gracefully.
+
 ## Plugin Architecture
 
 Each diagnostic is implemented as a plugin with four stages:

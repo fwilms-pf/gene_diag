@@ -138,6 +138,12 @@
 - [x] Session save/load (auto-save on close via closeEvent, auto-restore on launch)
 - [x] Error handling (try-except in call_diags, plugin error aggregation, error summary dialog)
 - [x] Progress bars (QProgressBar in OutputControls, step_progress signal from all loops)
+- [x] Abort/interrupt running diagnostics (mirrors IDL click-and-hold abort):
+  - `threading.Event` abort flag on `DiagState`
+  - Abort checks in all time-stepping loops (mom, energy, srcmom, nlt, vsp)
+  - GUI: Start button toggles to Abort while running
+  - CLI: Ctrl+C (SIGINT) triggers graceful abort
+  - Output stage skipped on abort
 - [x] `lib/tools.py` - Fixed rm0es() floating-point precision bug; forces scientific notation for large (≥1e6) and small (<1e-4) values
 - [x] `output/device.py` - Added save_multipage_ps() for actual multi-page PostScript output (mirrors IDL); save_multipage_pdf() also available
 - [x] `output/device.py` - write_dat() and write_h5() now check out_format flags before writing (only write when format is enabled)

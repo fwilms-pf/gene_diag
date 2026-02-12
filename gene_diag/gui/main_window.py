@@ -212,6 +212,7 @@ class MainWindow(QMainWindow):
 
         # Output controls
         self._out_ctrl.start_clicked.connect(self._start_diagnostics)
+        self._out_ctrl.abort_clicked.connect(self._abort_diagnostics)
         self._out_ctrl.load_clicked.connect(self._load_form)
         self._out_ctrl.save_clicked.connect(self._save_form)
         self._out_ctrl.save_as_clicked.connect(self._save_form_as)
@@ -454,12 +455,18 @@ class MainWindow(QMainWindow):
             except Exception:
                 pass
 
+    def _abort_diagnostics(self) -> None:
+        """Signal the running diagnostic loop to abort."""
+        self._state.abort_requested.set()
+        self.statusBar().showMessage("Aborting diagnostics...")
+
     def _start_diagnostics(self) -> None:
         """Run selected diagnostics in a background thread."""
         if self._worker is not None and self._worker.isRunning():
             self.statusBar().showMessage("Diagnostics already running")
             return
 
+        self._state.abort_requested.clear()
         self._apply_state()
 
         # Clear recent output file lists before running
@@ -504,9 +511,15 @@ class MainWindow(QMainWindow):
     def _on_finished(self) -> None:
         self._out_ctrl.set_running(False)
 
+        aborted = self._state.abort_requested.is_set()
+
         # Update Recent PS button with any generated PS files
         if self._state.series.recent_ps:
             self._out_ctrl.set_recent_ps(self._state.series.recent_ps)
+
+        if aborted:
+            self.statusBar().showMessage("Diagnostics aborted by user.")
+            return
 
         errors = self._state.plugin_errors
         if errors:

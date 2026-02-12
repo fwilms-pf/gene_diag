@@ -367,6 +367,10 @@ def srcmom_loop(
     last_time = -1.0e20
 
     for run in range(series.n_runs):
+        if state.abort_requested.is_set():
+            print("loop aborted by user")
+            break
+
         run_label = run_labels[run] if run < len(run_labels) else str(run)
         single = bool(par.prec_single[run]) if par.prec_single is not None else False
         prec_bytes = 4 if single else 8
@@ -442,6 +446,10 @@ def srcmom_loop(
         srcmom_time = 0.0
 
         while not end_loop:
+            if state.abort_requested.is_set():
+                print("loop aborted by user")
+                break
+
             # Read one step from all species files
             any_eof = False
             step_data: list[list[np.ndarray | None]] = []

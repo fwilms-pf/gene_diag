@@ -48,6 +48,7 @@ class OutputControls(QGroupBox):
     """
 
     start_clicked = pyqtSignal()
+    abort_clicked = pyqtSignal()
     load_clicked = pyqtSignal()
     save_clicked = pyqtSignal()
     save_as_clicked = pyqtSignal()
@@ -197,12 +198,22 @@ class OutputControls(QGroupBox):
             self.cb_ps.setChecked(flags[3])
 
     def set_running(self, running: bool) -> None:
-        """Disable/enable the Start button during execution."""
-        self.btn_start.setEnabled(not running)
-        self.btn_start.setText("Running..." if running else "Start")
+        """Toggle Start/Abort button during execution."""
         if running:
+            self.btn_start.setText("Abort")
+            try:
+                self.btn_start.clicked.disconnect()
+            except TypeError:
+                pass
+            self.btn_start.clicked.connect(self.abort_clicked.emit)
             self.set_progress_indeterminate()
         else:
+            self.btn_start.setText("Start")
+            try:
+                self.btn_start.clicked.disconnect()
+            except TypeError:
+                pass
+            self.btn_start.clicked.connect(self.start_clicked.emit)
             self.reset_progress()
 
     def set_recent_ps(self, ps_files: list[str]) -> None:

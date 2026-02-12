@@ -178,9 +178,12 @@ def data_loop(
     if not quiet:
         print(f"- number of steps: {rm0es(state.series.step_count)} -")
 
-    # Output stage
+    # Output stage (skip if user aborted)
     output_errors: list[tuple[str, str, str]] = []
-    if state.series.step_count >= 1:
+    if state.abort_requested.is_set():
+        if not quiet:
+            print("output stage skipped (aborted by user)")
+    elif state.series.step_count >= 1:
         output_errors = call_diags(selected, "output", quiet=quiet)
 
     # Report accumulated plugin errors

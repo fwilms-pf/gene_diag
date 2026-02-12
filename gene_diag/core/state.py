@@ -6,6 +6,7 @@ passed to all functions.
 
 from __future__ import annotations
 
+import threading
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -396,3 +397,6 @@ class DiagState:
 
     # Progress callback: (step_count, total_steps_or_0, message) -> None
     progress_callback: Any = None
+
+    # Abort flag: set from GUI or CLI signal handler to stop loops early
+    abort_requested: threading.Event = field(default_factory=threading.Event)

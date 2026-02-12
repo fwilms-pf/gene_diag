@@ -103,13 +103,21 @@ IDL discovers plugins by scanning `prog/*.pro` and calling `name_info()`. Python
 | `WIDGET_DROPLIST` | `QComboBox` |
 | `XMANAGER` | `QApplication.exec()` |
 
-### 4. Plotting
+### 4. Abort/Interrupt
+The IDL tool uses `CURSOR, /NOWAIT` + `!MOUSE.button` to let users abort running loops
+by clicking in the plot window. The Python port uses `threading.Event` on `DiagState`:
+- All time-stepping loops check `state.abort_requested.is_set()` at each iteration
+- GUI: Start button becomes Abort while running; click sets the event
+- CLI: SIGINT handler (Ctrl+C) sets the event for graceful abort
+- `data_loop()` skips the output stage when abort is detected
+
+### 5. Plotting
 matplotlib embedded in Qt via `FigureCanvasQTAgg`. IDL plot commands map directly:
 - `PLOT` -> `ax.plot()`
 - `CONTOUR` -> `ax.contour()`
 - `!P.MULTI` -> `fig.add_subplot()`
 
-### 5. Data I/O
+### 6. Data I/O
 - h5py for HDF5 (replaces IDL H5F_OPEN/H5D_READ)
 - numpy for Fortran binary (replaces READU)
 - numpy.fft for FFTs (note: different normalization conventions from IDL)

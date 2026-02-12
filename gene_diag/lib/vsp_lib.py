@@ -708,6 +708,10 @@ def vsp_loop(
     spec_select = state.spec_select if state.spec_select is not None else list(range(par.n_spec))
 
     for run in range(len(run_labels)):
+        if state.abort_requested.is_set():
+            print("loop aborted by user")
+            break
+
         run_label = run_labels[run]
         single = bool(par.prec_single[run]) if par.prec_single is not None else False
         prec_bytes = 4 if single else 8
@@ -791,6 +795,10 @@ def vsp_loop(
                 reader = None
 
         while not eof_vsp and vsp_time <= end_t and not end_loop:
+            if state.abort_requested.is_set():
+                print("loop aborted by user")
+                break
+
             # Read time
             if par.write_h5 and h5f is not None:
                 step_nr = f"{series.h5_count_vsp:010d}"

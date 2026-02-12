@@ -8,6 +8,7 @@ writes output files.
 from __future__ import annotations
 
 import argparse
+import signal
 import sys
 from pathlib import Path
 
@@ -166,10 +167,27 @@ def run_diagnostics(
         for tab in plugin.tab_types:
             tab_groups[tab].append(plugin)
 
-    for tab_name, group_plugins in tab_groups.items():
-        if not quiet:
-            print(f"\n--- Running {tab_name} diagnostics ---")
-        data_loop(state, group_plugins, tab_name=tab_name, quiet=quiet)
+    # Install SIGINT handler to set abort flag for graceful Ctrl+C
+    prev_handler = signal.getsignal(signal.SIGINT)
+
+    def _sigint_handler(signum: int, frame: object) -> None:
+        print("\nAbort requested (Ctrl+C) — finishing current step...")
+        state.abort_requested.set()
+
+    signal.signal(signal.SIGINT, _sigint_handler)
+
+    try:
+        for tab_name, group_plugins in tab_groups.items():
+            if state.abort_requested.is_set():
+                break
+            if not quiet:
+                print(f"\n--- Running {tab_name} diagnostics ---")
+            data_loop(state, group_plugins, tab_name=tab_name, quiet=quiet)
+    finally:
+        signal.signal(signal.SIGINT, prev_handler)
+
+    if state.abort_requested.is_set() and not quiet:
+        print("\nDiagnostics aborted by user.")
 
 
 def main(argv: list[str] | None = None) -> int:

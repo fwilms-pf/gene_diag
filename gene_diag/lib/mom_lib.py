@@ -1160,6 +1160,10 @@ def mom_loop(
     last_time = -1e20
 
     for run in range(series.n_runs):
+        if state.abort_requested.is_set():
+            print("loop aborted by user")
+            break
+
         run_labels = series.run_labels.split(",") if series.run_labels else []
         run_label = run_labels[run] if run < len(run_labels) else str(run)
 
@@ -1243,6 +1247,10 @@ def _mom_loop_binary(
     sparse = state.sparsefac
     sparse_count = 0
     while not end_loop:
+        if state.abort_requested.is_set():
+            print("loop aborted by user")
+            break
+
         mom_time = read_mom_step_binary(state, mom_struct, run, field_reader, mom_readers)
 
         if math.isnan(mom_time):
@@ -1334,6 +1342,10 @@ def _mom_loop_h5(
     # then process every sparse-th step. This matches pre-increment modulo logic.
     step = jump_step + (sparse - 1) if sparse > 1 else jump_step
     while step < n_steps:
+        if state.abort_requested.is_set():
+            print("loop aborted by user")
+            break
+
         series.h5_count_field = step
         series.h5_count_mom = step
 
